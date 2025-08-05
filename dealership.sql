@@ -30,23 +30,25 @@ CREATE TABLE customer(
 CREATE TABLE invoice(
     id INTEGER PRIMARY KEY,
     car_id INTEGER NOT NULL,
-    FOREIGN KEY (car_id) REFERENCES car(id),
     salesperson_id INTEGER NOT NULL,
-    FOREIGN KEY (salesperson_id) REFERENCES salesperson(id),
     customer_id INTEGER NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES customer(id),
     sales_date DATE,
-    sales_price FLOAT
+    sales_price FLOAT,
+
+    FOREIGN KEY (car_id) REFERENCES car(id),
+    FOREIGN KEY (salesperson_id) REFERENCES salesperson(id),
+    FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
 
 CREATE TABLE service_ticket(
     id INTEGER PRIMARY KEY,
     car_id INTEGER NOT NULL,
-    FOREIGN KEY(car_id) REFERENCES car(id),
     customer_id INTEGER NOT NULL,
-    FOREIGN KEY(customer_id) REFERENCES customer(id),
     price FLOAT,
-    serviced_at DATE
+    serviced_at DATE,
+
+    FOREIGN KEY(car_id) REFERENCES car(id),
+    FOREIGN KEY(customer_id) REFERENCES customer(id)
 );
 
 CREATE TABLE mechanic(
@@ -60,9 +62,10 @@ CREATE TABLE mechanic(
 --JUNCTION TABLE
 CREATE TABLE service(
     ticket_id INTEGER NOT NULL,
-    FOREIGN KEY(ticket_id) REFERENCES service_ticket(id),
     mechanic_id INTEGER NOT NULL,
-    FOREIGN KEY(mechanic_id) REFERENCES mechanic(id), 
+
+    FOREIGN KEY(ticket_id) REFERENCES service_ticket(id),
+    FOREIGN KEY(mechanic_id) REFERENCES mechanic(id)
 );
 
 
@@ -129,3 +132,12 @@ VALUES
 ( 3, 'Iron', 'Man', 'bestever@email.com', '777-898-7654'),
 ( 4, 'Opt', 'Prime', 'rollout@email.com', '777-101-0101'),
 ( 5, 'Shadow', 'Heart', 'healer@email.com', '777-305-1177');
+
+INSERT INTO service (ticket_id, mechanic_id)
+VALUES
+(1, 2),
+(1, 3),
+(2, 4),
+(3, 2),
+(4, 5),
+(5, 1);
